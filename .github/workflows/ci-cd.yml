@@ -82,18 +82,68 @@ jobs:
       - name: Run Rust tests
         run: cargo test --manifest-path src-tauri/Cargo.toml
 
-  build:
+  build-windows:
+    name: Build (windows)
+    needs: check
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Build Tauri application
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'http://localhost:3000/api' }}
+        run: bun run tauri build
+
+      - name: Stage Windows executables and installers
+        run: |
+          New-Item -ItemType Directory -Force -Path release-artifacts | Out-Null
+          Copy-Item src-tauri/target/release/stylequest.exe release-artifacts/
+          if (Test-Path src-tauri/target/release/bundle/nsis/*.exe) {
+            Copy-Item src-tauri/target/release/bundle/nsis/*.exe release-artifacts/
+          }
+          if (Test-Path src-tauri/target/release/bundle/msi/*.msi) {
+            Copy-Item src-tauri/target/release/bundle/msi/*.msi release-artifacts/
+          }
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stylequest-windows
+          path: release-artifacts/*
+          if-no-files-found: error
+          retention-days: 30
+
+  build-unix:
     name: Build (${{ matrix.os_name }})
     needs: check
+    if: >-
+      (github.event_name == 'push' &&
+        (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))) ||
+      github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.platform }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: windows-latest
-            os_name: windows
-            tauri_args: ''
-            rust_targets: ''
           - platform: ubuntu-22.04
             os_name: linux
             tauri_args: ''
@@ -150,18 +200,6 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: bun run tauri build ${{ matrix.tauri_args }}
 
-      - name: Stage Windows executables and installers
-        if: matrix.os_name == 'windows'
-        run: |
-          New-Item -ItemType Directory -Force -Path release-artifacts | Out-Null
-          Copy-Item src-tauri/target/release/stylequest.exe release-artifacts/
-          if (Test-Path src-tauri/target/release/bundle/nsis/*.exe) {
-            Copy-Item src-tauri/target/release/bundle/nsis/*.exe release-artifacts/
-          }
-          if (Test-Path src-tauri/target/release/bundle/msi/*.msi) {
-            Copy-Item src-tauri/target/release/bundle/msi/*.msi release-artifacts/
-          }
-
       - name: Stage Linux packages
         if: matrix.os_name == 'linux'
         run: |
@@ -195,7 +233,7 @@ jobs:
 
   release:
     name: Create GitHub Release
-    needs: build
+    needs: [build-windows, build-unix]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-22.04
     permissions:
