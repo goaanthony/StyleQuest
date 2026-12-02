@@ -1,11 +1,11 @@
-import { Elysia } from "elysia"
-import { cors } from "@elysiajs/cors"
-import { staticPlugin } from "@elysiajs/static"
-import { authRoutes } from "./routes/auth"
-import { progressRoutes } from "./routes/progress"
-import { scoreRoutes } from "./routes/scores"
-import { exerciseRoutes } from "./routes/exercise"
-import { PORT } from "./config"
+import { Elysia } from 'elysia'
+import { cors } from '@elysiajs/cors'
+import { staticPlugin } from '@elysiajs/static'
+import { authRoutes } from './routes/auth'
+import { progressRoutes } from './routes/progress'
+import { scoreRoutes } from './routes/scores'
+import { exerciseRoutes } from './routes/exercise'
+import { PORT } from './config'
 
 const app = new Elysia()
   .use(cors())

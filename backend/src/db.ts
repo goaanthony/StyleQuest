@@ -1,8 +1,8 @@
-import Database from "bun:sqlite"
-import { join } from "path"
-import { readFileSync } from "fs"
+import Database from 'bun:sqlite'
+import { join } from 'path'
+import { readFileSync } from 'fs'
 
-export const db = new Database(join(import.meta.dir, "../stylequest.sqlite"), { create: true })
+export const db = new Database(join(import.meta.dir, '../stylequest.sqlite'), { create: true })
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
@@ -38,6 +38,8 @@ db.exec(`
 `)
 
 try {
-  const initSql = readFileSync(join(import.meta.dir, "db.sql"), "utf-8")
+  const initSql = readFileSync(join(import.meta.dir, 'db.sql'), 'utf-8')
   db.exec(initSql)
-} catch {}
+} catch {
+  // Optional seed file
+}

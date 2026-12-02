@@ -1,14 +1,13 @@
 <template>
-  <div class="lesson-layout" v-if="notion">
+  <div v-if="notion" class="lesson-layout">
     <header class="lesson-topbar">
-      <button class="btn-close" @click="closeLesson" title="Quitter la leçon">✖</button>
+      <button class="btn-close" title="Quitter la leçon" @click="closeLesson">✖</button>
       <div class="topbar-title">Théorie : {{ notion.title }}</div>
       <div class="spacer"></div>
     </header>
 
     <main class="lesson-main" :class="{ 'no-footer': isFromLibrary }">
       <div class="lesson-card">
-        
         <div class="lesson-header">
           <div class="lesson-badge">📚 NOUVELLE NOTION</div>
           <h1 class="lesson-title">{{ notion.title }}</h1>
@@ -18,14 +17,14 @@
           <p class="lesson-text" v-html="markup(notion.explanation)"></p>
         </div>
 
-        <div class="lesson-section" v-if="notion.example">
+        <div v-if="notion.example" class="lesson-section">
           <h3 class="section-subtitle">Exemple concret :</h3>
           <div class="code-wrapper">
             <pre class="lesson-code"><code>{{ notion.example }}</code></pre>
           </div>
         </div>
 
-        <div class="lesson-section" v-if="notion.checklist && notion.checklist.length">
+        <div v-if="notion.checklist && notion.checklist.length" class="lesson-section">
           <h3 class="section-subtitle">À retenir pour les exercices :</h3>
           <ul class="checklist">
             <li v-for="(item, i) in notion.checklist" :key="i">
@@ -35,14 +34,14 @@
           </ul>
         </div>
 
-        <div class="lesson-section doc-section" v-if="notion.docLinks && notion.docLinks.length">
+        <div v-if="notion.docLinks && notion.docLinks.length" class="lesson-section doc-section">
           <h3 class="section-subtitle">Pour aller plus loin :</h3>
           <div class="doc-links">
-            <a 
-              v-for="(link, i) in parsedDocLinks" 
-              :key="i" 
-              :href="link.url" 
-              target="_blank" 
+            <a
+              v-for="(link, i) in parsedDocLinks"
+              :key="i"
+              :href="link.url"
+              target="_blank"
               rel="noopener noreferrer"
               class="doc-btn"
             >
@@ -50,17 +49,16 @@
             </a>
           </div>
         </div>
-
       </div>
     </main>
 
-    <footer class="lesson-bottom-bar" v-if="!isFromLibrary">
+    <footer v-if="!isFromLibrary" class="lesson-bottom-bar">
       <div class="bottom-bar-content">
         <button class="btn-primary" @click="goToExercise">Passer à la pratique ➔</button>
       </div>
     </footer>
   </div>
-  
+
   <div v-else class="error-screen">
     <h2>Leçon introuvable.</h2>
     <button class="btn-primary" @click="closeLesson">Retour</button>
@@ -84,7 +82,7 @@ const notion = computed(() => {
   if (!exerciseId) return null
   for (const mod of cssData) {
     for (const n of mod.notions) {
-      if (n.exercises.some(ex => ex.id === exerciseId)) {
+      if (n.exercises.some((ex) => ex.id === exerciseId)) {
         return n
       }
     }
@@ -94,10 +92,10 @@ const notion = computed(() => {
 
 const parsedDocLinks = computed(() => {
   if (!notion.value?.docLinks) return []
-  return notion.value.docLinks.map(linkStr => {
+  return notion.value.docLinks.map((linkStr) => {
     const match = linkStr.match(/\[([^\]]+)\]\(([^)]+)\)/)
     if (match) return { text: match[1], url: match[2] }
-    return { text: "Documentation", url: linkStr }
+    return { text: 'Documentation', url: linkStr }
   })
 })
 
@@ -141,20 +139,24 @@ function closeLesson() {
   cursor: pointer;
   transition: color 0.15s;
 }
-.btn-close:hover { color: #0f172a; }
+.btn-close:hover {
+  color: #0f172a;
+}
 
 .topbar-title {
   font-weight: 800;
   color: #0f172a;
   font-size: 1.1rem;
 }
-.spacer { width: 24px; }
+.spacer {
+  width: 24px;
+}
 
 /* --- MAIN CONTENT --- */
 .lesson-main {
   flex: 1;
   overflow-y: auto;
-  padding: 2.5rem 1.5rem 8rem 1.5rem; 
+  padding: 2.5rem 1.5rem 8rem 1.5rem;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -162,7 +164,7 @@ function closeLesson() {
 
 /* 👇 On réduit le padding si le footer est caché pour ne pas avoir un grand espace vide */
 .lesson-main.no-footer {
-  padding-bottom: 2.5rem; 
+  padding-bottom: 2.5rem;
 }
 
 .lesson-card {
@@ -208,7 +210,7 @@ function closeLesson() {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  min-width: 0; 
+  min-width: 0;
   width: 100%;
 }
 
@@ -242,7 +244,7 @@ function closeLesson() {
   background: #1e293b;
   border-radius: 16px;
   border: 2px solid #0f172a;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
 .lesson-code {
@@ -253,7 +255,7 @@ function closeLesson() {
   font-size: 0.95rem;
   line-height: 1.6;
   overflow-x: auto;
-  white-space: pre; 
+  white-space: pre;
   tab-size: 2;
 }
 
@@ -360,7 +362,9 @@ function closeLesson() {
   box-shadow: 0 4px 0 #0284c7;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
 }
 
 .btn-primary:hover {
@@ -383,17 +387,17 @@ function closeLesson() {
 }
 
 @media (max-width: 640px) {
-  .lesson-card { 
-    padding: 2rem 1.5rem; 
+  .lesson-card {
+    padding: 2rem 1.5rem;
   }
-  .lesson-title { 
-    font-size: 1.8rem; 
+  .lesson-title {
+    font-size: 1.8rem;
   }
-  .bottom-bar-content { 
-    justify-content: center; 
+  .bottom-bar-content {
+    justify-content: center;
   }
-  .btn-primary { 
-    width: 100%; 
+  .btn-primary {
+    width: 100%;
   }
 }
 </style>

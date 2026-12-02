@@ -169,7 +169,8 @@ export function useExerciseSession(exerciseId: string) {
       console.error('checkAnswer:', error)
       feedback.value = {
         success: false,
-        message: 'Impossible de vérifier l’exercice. Vérifie que le serveur est démarré, puis réessaie.',
+        message:
+          'Impossible de vérifier l’exercice. Vérifie que le serveur est démarré, puis réessaie.',
         errors: [],
       }
     } finally {

@@ -8,7 +8,6 @@
 
     <main class="library-content">
       <div v-for="mod in modules" :key="mod.id" class="module-section">
-        
         <h2 class="module-title">
           <span class="module-icon">{{ mod.icon || '📘' }}</span>
           {{ mod.title }}
@@ -19,13 +18,10 @@
             <div class="notion-badge">Théorie</div>
             <h3 class="notion-title">{{ notion.title }}</h3>
             <p class="notion-desc">{{ stripTags(notion.explanation).substring(0, 90) }}...</p>
-            
-            <button class="btn-read" @click="goToLesson(notion)">
-              Lire la leçon ➔
-            </button>
+
+            <button class="btn-read" @click="goToLesson(notion)">Lire la leçon ➔</button>
           </div>
         </div>
-
       </div>
     </main>
   </div>
@@ -77,8 +73,15 @@ function goToLesson(notion: any) {
   box-shadow: 0 2px 0 #e2e8f0;
   transition: all 0.1s;
 }
-.btn-back:hover { transform: translateY(-1px); box-shadow: 0 3px 0 #e2e8f0; color: #0f172a; }
-.btn-back:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+.btn-back:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #e2e8f0;
+  color: #0f172a;
+}
+.btn-back:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 transparent;
+}
 
 .page-title {
   font-size: 1.5rem;
@@ -87,7 +90,9 @@ function goToLesson(notion: any) {
   margin: 0;
 }
 
-.spacer { width: 100px; } /* Compense la largeur du bouton retour pour centrer le titre */
+.spacer {
+  width: 100px;
+} /* Compense la largeur du bouton retour pour centrer le titre */
 
 /* --- MAIN CONTENT --- */
 .library-content {
@@ -133,7 +138,9 @@ function goToLesson(notion: any) {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
 }
 
 .notion-card:hover {
@@ -198,10 +205,21 @@ function goToLesson(notion: any) {
 }
 
 @media (max-width: 640px) {
-  .library-header { padding: 1rem; }
-  .btn-back { font-size: 0.9rem; padding: 0.5rem 0.8rem; }
-  .page-title { font-size: 1.2rem; }
-  .spacer { width: 80px; }
-  .library-content { padding: 2rem 1rem; }
+  .library-header {
+    padding: 1rem;
+  }
+  .btn-back {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+  }
+  .page-title {
+    font-size: 1.2rem;
+  }
+  .spacer {
+    width: 80px;
+  }
+  .library-content {
+    padding: 2rem 1rem;
+  }
 }
 </style>

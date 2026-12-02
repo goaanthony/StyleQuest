@@ -18,12 +18,12 @@
             </div>
             <div class="user-details">
               <h2 class="username">{{ authStore.user?.username || 'Joueur' }}</h2>
-              <p class="member-since">Membre depuis le {{ formatDate(authStore.user?.created_at) }}</p>
+              <p class="member-since">
+                Membre depuis le {{ formatDate(authStore.user?.created_at) }}
+              </p>
             </div>
           </div>
-          <button class="btn-logout" @click="handleLogout">
-            Déconnexion
-          </button>
+          <button class="btn-logout" @click="handleLogout">Déconnexion</button>
         </div>
 
         <StatCard
@@ -40,12 +40,7 @@
           variant="record"
         />
 
-        <StatCard
-          icon="⚡"
-          :value="authStore.user?.xp_points || 0"
-          label="XP Total"
-          variant="xp"
-        />
+        <StatCard icon="⚡" :value="authStore.user?.xp_points || 0" label="XP Total" variant="xp" />
 
         <StatCard
           icon="✅"
@@ -56,14 +51,20 @@
 
         <div class="bento-card card-progress">
           <h3 class="card-title">Avancement du cours</h3>
-          
+
           <div class="progress-item">
             <div class="progress-info">
               <span class="progress-label">Complétion globale</span>
-              <span class="progress-value" style="color: #58cc02;">{{ Math.round(progressPercent) }}%</span>
+              <span class="progress-value" style="color: #58cc02"
+                >{{ Math.round(progressPercent) }}%</span
+              >
             </div>
             <div class="progress-bar-bg">
-              <div class="progress-bar-fill" style="background: #58cc02;" :style="{ width: progressPercent + '%' }"></div>
+              <div
+                class="progress-bar-fill"
+                style="background: #58cc02"
+                :style="{ width: progressPercent + '%' }"
+              ></div>
             </div>
           </div>
         </div>
@@ -90,9 +91,10 @@ const userInitials = computed(() => {
 })
 
 const totalExercisesCount = computed(() => {
-  return cssData.reduce((acc, mod) => 
-    acc + mod.notions.reduce((a, n) => a + n.exercises.length, 0)
-  , 0)
+  return cssData.reduce(
+    (acc, mod) => acc + mod.notions.reduce((a, n) => a + n.exercises.length, 0),
+    0,
+  )
 })
 
 const progressPercent = computed(() => {
@@ -101,14 +103,16 @@ const progressPercent = computed(() => {
 })
 
 function formatDate(dateString?: string) {
-  if (!dateString) return 'Aujourd\'hui'
+  if (!dateString) return "Aujourd'hui"
   try {
     const date = new Date(dateString)
-    return date.toLocaleDateString('fr-FR', { 
-      year: 'numeric', month: 'long', day: 'numeric'
+    return date.toLocaleDateString('fr-FR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
     })
   } catch {
-    return 'Aujourd\'hui'
+    return "Aujourd'hui"
   }
 }
 
@@ -273,8 +277,14 @@ onMounted(() => {
   transition: transform 0.1s;
 }
 
-.btn-logout:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #ff4b4b; }
-.btn-logout:active { transform: translateY(2px); box-shadow: 0 2px 0 #ff4b4b; }
+.btn-logout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #ff4b4b;
+}
+.btn-logout:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #ff4b4b;
+}
 
 .card-progress {
   grid-column: span 4;
@@ -328,7 +338,9 @@ onMounted(() => {
 }
 
 @media (max-width: 900px) {
-  :deep(.widget-card) { grid-column: span 2; }
+  :deep(.widget-card) {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 600px) {
@@ -340,6 +352,8 @@ onMounted(() => {
   .identity-info {
     flex-direction: column;
   }
-  .btn-logout { width: 100%; }
+  .btn-logout {
+    width: 100%;
+  }
 }
 </style>

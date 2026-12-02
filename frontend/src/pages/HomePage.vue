@@ -8,18 +8,23 @@
     </header>
 
     <main class="bento-grid">
-      
       <div class="bento-card card-resume" :class="{ 'all-done': !nextExerciseInfo }">
         <div class="card-content">
-          <div class="resume-badge">{{ nextExerciseInfo?.isLesson ? '📖 Leçon' : '💻 Pratique' }}</div>
-          <h2 class="resume-title">{{ nextExerciseInfo ? nextExerciseInfo.title : 'Parcours terminé !' }}</h2>
+          <div class="resume-badge">
+            {{ nextExerciseInfo?.isLesson ? '📖 Leçon' : '💻 Pratique' }}
+          </div>
+          <h2 class="resume-title">
+            {{ nextExerciseInfo ? nextExerciseInfo.title : 'Parcours terminé !' }}
+          </h2>
           <p class="resume-desc">
-            {{ nextExerciseInfo ? "Reprends exactement là où tu t'es arrêté." : "Tu as complété tous les modules disponibles." }}
+            {{
+              nextExerciseInfo
+                ? "Reprends exactement là où tu t'es arrêté."
+                : 'Tu as complété tous les modules disponibles.'
+            }}
           </p>
         </div>
-        <button v-if="nextExerciseInfo" class="btn-main" @click="goResume">
-          Continuer ➔
-        </button>
+        <button v-if="nextExerciseInfo" class="btn-main" @click="goResume">Continuer ➔</button>
         <button v-else class="btn-main btn-done" @click="router.push('/pathway')">
           Revoir le parcours
         </button>
@@ -32,12 +37,7 @@
         variant="streak"
       />
 
-      <StatCard
-        icon="⚡"
-        :value="authStore.user?.xp_points || 0"
-        label="XP Total"
-        variant="xp"
-      />
+      <StatCard icon="⚡" :value="authStore.user?.xp_points || 0" label="XP Total" variant="xp" />
 
       <RouterLink to="/pathway" class="bento-card nav-card card-pathway">
         <div class="nav-icon">🗺️</div>
@@ -56,7 +56,6 @@
         <h3 class="nav-title">Profil</h3>
         <p class="nav-sub">Tes statistiques</p>
       </RouterLink>
-
     </main>
   </div>
 </template>
@@ -84,7 +83,10 @@ const nextExerciseInfo = computed(() => {
             id: ex.id,
             title: notion.title,
             // C'est une leçon si c'est le 1er exercice et que le titre ne contient pas "éval"
-            isLesson: i === 0 && !notion.title.toLowerCase().includes('éval') && !notion.title.toLowerCase().includes('eval')
+            isLesson:
+              i === 0 &&
+              !notion.title.toLowerCase().includes('éval') &&
+              !notion.title.toLowerCase().includes('eval'),
           }
         }
       }
@@ -122,7 +124,7 @@ function goResume() {
 }
 
 .welcome-text {
-  font-family: "DuolingoFeather", sans-serif;
+  font-family: 'DuolingoFeather', sans-serif;
   font-size: 2.5rem;
   font-weight: bold;
   font-palette: --duolingo-blue;
@@ -130,7 +132,9 @@ function goResume() {
   margin: 0;
 }
 
-.accent { color: #1cb0f6; }
+.accent {
+  color: #1cb0f6;
+}
 
 .subtitle {
   font-size: 1.2rem;
@@ -153,7 +157,10 @@ function goResume() {
   border-radius: 24px;
   padding: 1.5rem;
   box-shadow: 0 4px 0 #e2e8f0;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
   text-decoration: none;
   display: flex;
 }
@@ -167,7 +174,7 @@ function goResume() {
 /* 1. CARTE GÉANTE (REPRENDRE) */
 .card-resume {
   grid-column: 1 / 3; /* Prend 2 colonnes */
-  grid-row: 1 / 3;    /* Prend 2 lignes */
+  grid-row: 1 / 3; /* Prend 2 lignes */
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
@@ -194,7 +201,9 @@ function goResume() {
   letter-spacing: 0.05em;
 }
 
-.all-done .resume-badge { background: #22c55e; }
+.all-done .resume-badge {
+  background: #22c55e;
+}
 
 .resume-title {
   font-size: 2.2rem;
@@ -222,13 +231,24 @@ function goResume() {
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 4px 0 #0284c7;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
   align-self: flex-end; /* Aligné en bas à droite */
 }
 
-.btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #0284c7; }
-.btn-main:active { transform: translateY(2px); box-shadow: 0 2px 0 #0284c7; }
-.btn-done { background: #22c55e; box-shadow: 0 4px 0 #16a34a; }
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0284c7;
+}
+.btn-main:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0284c7;
+}
+.btn-done {
+  background: #22c55e;
+  box-shadow: 0 4px 0 #16a34a;
+}
 
 /* 2 & 3. WIDGETS STATS */
 .widget-card {
@@ -278,8 +298,12 @@ function goResume() {
   margin-top: 0.2rem;
 }
 
-.card-streak .widget-value { color: #ff9600; }
-.card-xp .widget-value { color: #1cb0f6; }
+.card-streak .widget-value {
+  color: #ff9600;
+}
+.card-xp .widget-value {
+  color: #1cb0f6;
+}
 
 /* 4, 5 & 6. RACCOURCIS NAVIGATION */
 .nav-card {
@@ -290,9 +314,18 @@ function goResume() {
   gap: 0.5rem;
 }
 
-.card-pathway { grid-column: 1; grid-row: 3; }
-.card-lessons { grid-column: 2; grid-row: 3; }
-.card-profile { grid-column: 3; grid-row: 3; }
+.card-pathway {
+  grid-column: 1;
+  grid-row: 3;
+}
+.card-lessons {
+  grid-column: 2;
+  grid-row: 3;
+}
+.card-profile {
+  grid-column: 3;
+  grid-row: 3;
+}
 
 .nav-icon {
   font-size: 2.5rem;
@@ -318,21 +351,49 @@ function goResume() {
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .card-resume { grid-column: 1 / 3; }
-  .card-streak { grid-column: 1; grid-row: 3; }
-  .card-xp { grid-column: 2; grid-row: 3; }
-  .card-pathway { grid-column: 1; grid-row: 4; }
-  .card-lessons { grid-column: 2; grid-row: 4; }
-  .card-profile { grid-column: 1 / 3; grid-row: 5; } /* Le profil prend toute la largeur en bas */
+  .card-resume {
+    grid-column: 1 / 3;
+  }
+  .card-streak {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .card-xp {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .card-pathway {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .card-lessons {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .card-profile {
+    grid-column: 1 / 3;
+    grid-row: 5;
+  } /* Le profil prend toute la largeur en bas */
 }
 
 @media (max-width: 600px) {
-  .bento-grid { grid-template-columns: 1fr; }
-  .card-resume { grid-column: 1; }
-  .card-streak, .card-xp, .card-pathway, .card-lessons, .card-profile {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-resume {
+    grid-column: 1;
+  }
+  .card-streak,
+  .card-xp,
+  .card-pathway,
+  .card-lessons,
+  .card-profile {
     grid-column: 1;
     grid-row: auto;
   }
-  .btn-main { width: 100%; text-align: center; }
+  .btn-main {
+    width: 100%;
+    text-align: center;
+  }
 }
 </style>

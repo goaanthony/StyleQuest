@@ -10,15 +10,15 @@
       </div>
 
       <div class="auth-tabs">
-        <button 
-          class="tab-btn" 
+        <button
+          class="tab-btn"
           :class="{ active: activeTab === 'login' }"
           @click="activeTab = 'login'"
         >
           Connexion
         </button>
-        <button 
-          class="tab-btn" 
+        <button
+          class="tab-btn"
           :class="{ active: activeTab === 'register' }"
           @click="activeTab = 'register'"
         >
@@ -26,7 +26,7 @@
         </button>
       </div>
 
-      <form @submit.prevent="handleSubmit" class="auth-form">
+      <form class="auth-form" @submit.prevent="handleSubmit">
         <div class="form-group">
           <label for="username">Nom d'utilisateur</label>
           <input
@@ -39,7 +39,7 @@
           />
         </div>
 
-        <div class="form-group" v-if="activeTab === 'register'">
+        <div v-if="activeTab === 'register'" class="form-group">
           <label for="email">Email</label>
           <input
             id="email"
@@ -92,7 +92,7 @@ const error = ref('')
 const formData = reactive({
   username: '',
   email: '',
-  password: ''
+  password: '',
 })
 
 async function handleSubmit() {
@@ -112,7 +112,7 @@ async function handleSubmit() {
     } else {
       error.value = 'Erreur avec tes identifiants.'
     }
-  } catch (err) {
+  } catch {
     error.value = 'Une erreur est survenue.'
   } finally {
     loading.value = false
@@ -160,11 +160,11 @@ async function handleSubmit() {
 }
 
 .auth-title {
-  font-family: "DuolingoFeather", sans-serif;
+  font-family: 'DuolingoFeather', sans-serif;
   font-size: 2.5rem;
   font-weight: bold;
   font-palette: --duolingo-blue;
-  color: #3B82F6;
+  color: #3b82f6;
   margin: 0;
 }
 
@@ -232,7 +232,9 @@ async function handleSubmit() {
   font-weight: 500;
   background: #f8fafc;
   color: #1e293b;
-  transition: border-color 0.15s, background 0.15s;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
 }
 
 .form-input:focus {
@@ -253,7 +255,9 @@ async function handleSubmit() {
   letter-spacing: 0.05em;
   cursor: pointer;
   box-shadow: 0 4px 0 #0284c7;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
   margin-top: 0.5rem;
 }
 

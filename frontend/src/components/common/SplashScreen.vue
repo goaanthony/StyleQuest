@@ -11,10 +11,7 @@
 
       <div class="splash-progress">
         <div class="progress-bar-container">
-          <div
-            class="progress-bar-fill"
-            :style="{ width: progressWidth + '%' }"
-          ></div>
+          <div class="progress-bar-fill" :style="{ width: progressWidth + '%' }"></div>
         </div>
         <div class="progress-text">Chargement...</div>
       </div>
@@ -81,8 +78,14 @@ onUnmounted(() => {
 }
 
 @keyframes pop-in {
-  0%   { transform: scale(0.8); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .splash-brand {
@@ -100,11 +103,11 @@ onUnmounted(() => {
 }
 
 .splash-title {
-  font-family: "DuolingoFeather", sans-serif;
+  font-family: 'DuolingoFeather', sans-serif;
   font-size: 3.5rem;
   font-weight: bold;
   font-palette: --duolingo-blue;
-  color: #3B82F6;
+  color: #3b82f6;
   letter-spacing: normal;
 }
 

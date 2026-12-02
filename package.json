@@ -9,7 +9,16 @@
     "dev:tauri": "bun run server & bun run tauri dev",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck:frontend": "vue-tsc --noEmit",
+    "typecheck:backend": "tsc -p tsconfig.backend.json --noEmit",
+    "check:json": "bun run scripts/check-json.mjs",
+    "check:backend": "bun run scripts/check-backend.mjs",
+    "check": "bun run format:check && bun run lint && bun run typecheck:frontend && bun run typecheck:backend && bun run check:json && bun run check:backend"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.2",
@@ -25,10 +34,17 @@
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tauri-apps/cli": "^2",
+    "@types/bun": "^1.4.5",
     "@vitejs/plugin-vue": "^5.2.4",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-vue": "^10.13.0",
+    "prettier": "^3.10.1",
     "sass": "^1.97.0",
     "typescript": "~5.6.2",
+    "typescript-eslint": "^8.74.0",
     "vite": "^6.0.3",
     "vue-tsc": "^3.2.4"
   }

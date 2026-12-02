@@ -1,12 +1,16 @@
-import type { NormalizationResult } from "./types"
-import { parseCSSwithLines } from "./parser"
+import type { NormalizationResult } from './types'
+import { parseCSSwithLines } from './parser'
 
 /**
  * Compare deux ensembles de propriétés CSS normalisées
  */
-export function compareNormalizedCSS(targetCSS: string, userCSS: string, flexibleFonts: boolean = false): NormalizationResult {
-  const errors: NormalizationResult["errors"] = []
-  const warnings: NormalizationResult["warnings"] = []
+export function compareNormalizedCSS(
+  targetCSS: string,
+  userCSS: string,
+  flexibleFonts: boolean = false,
+): NormalizationResult {
+  const errors: NormalizationResult['errors'] = []
+  const warnings: NormalizationResult['warnings'] = []
 
   const target = parseCSSwithLines(targetCSS, flexibleFonts)
   const user = parseCSSwithLines(userCSS, flexibleFonts)
