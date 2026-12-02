@@ -1,10 +1,10 @@
-import type { ExerciseCheckResult } from "./types"
-import { compareNormalizedCSS } from "./comparator"
+import type { ExerciseCheckResult } from './types'
+import { compareNormalizedCSS } from './comparator'
 
-export * from "./types"
-export * from "./units"
-export * from "./parser"
-export * from "./comparator"
+export * from './types'
+export * from './units'
+export * from './parser'
+export * from './comparator'
 
 /**
  * Fonction principale de vérification d'un exercice CSS avec analyse flexible
@@ -12,7 +12,7 @@ export * from "./comparator"
 export function checkExerciseFlexible(
   targetCSS: string,
   userCSS: string,
-  options: { flexibleFonts?: boolean } = {}
+  options: { flexibleFonts?: boolean } = {},
 ): ExerciseCheckResult {
   const { flexibleFonts = false } = options
   const result = compareNormalizedCSS(targetCSS, userCSS, flexibleFonts)
@@ -20,22 +20,25 @@ export function checkExerciseFlexible(
   if (result.success) {
     return {
       success: true,
-      message: "🎉 Parfait ! Beau travail !",
+      message: '🎉 Parfait ! Beau travail !',
       errors: [],
       warnings: result.warnings,
-      tip: "",
+      tip: '',
     }
   }
 
-  let tip = ""
+  let tip = ''
   if (result.errors.length > 0) {
     const firstError = result.errors[0]
     tip = `Ligne ${firstError.line}: ${firstError.message} — ${firstError.context}`
   }
 
+  const errorCount = result.errors.length
+  const errorSuffix = errorCount > 1 ? 's' : ''
+
   return {
     success: false,
-    message: `Pas tout à fait… réessaie ! (${result.errors.length} erreur${result.errors.length > 1 ? "s" : ""})`,
+    message: `Pas tout à fait… réessaie ! (${errorCount} erreur${errorSuffix})`,
     errors: result.errors,
     warnings: result.warnings,
     tip,

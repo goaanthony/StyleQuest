@@ -12,7 +12,7 @@ export const useProgressStore = defineStore('progress', () => {
     if (!authStore.token) return
     try {
       const res = await fetch(`${API_BASE}/progress`, {
-        headers: { 'Authorization': `Bearer ${authStore.token}` }
+        headers: { Authorization: `Bearer ${authStore.token}` },
       })
       if (res.ok) {
         const data = await res.json()

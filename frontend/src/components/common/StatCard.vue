@@ -20,7 +20,7 @@ const props = withDefaults(
   }>(),
   {
     variant: 'default',
-  }
+  },
 )
 
 const cardClass = computed(() => {
@@ -93,15 +93,37 @@ const valClass = computed(() => {
 }
 
 /* Couleurs spécifiques aux variantes */
-.streak-icon { background: #fff8e1; border-color: #ffe082; }
-.streak-val, .card-streak .widget-value { color: #ff9600; }
+.streak-icon {
+  background: #fff8e1;
+  border-color: #ffe082;
+}
+.streak-val,
+.card-streak .widget-value {
+  color: #ff9600;
+}
 
-.record-icon { background: #fef3c7; border-color: #fde68a; }
-.record-val { color: #fbbf24; }
+.record-icon {
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+.record-val {
+  color: #fbbf24;
+}
 
-.xp-icon { background: #e8f7fe; border-color: #bae6fd; }
-.xp-val, .card-xp .widget-value { color: #1cb0f6; }
+.xp-icon {
+  background: #e8f7fe;
+  border-color: #bae6fd;
+}
+.xp-val,
+.card-xp .widget-value {
+  color: #1cb0f6;
+}
 
-.lesson-icon { background: #f0fdf4; border-color: #bbf7d0; }
-.lesson-val { color: #58cc02; }
+.lesson-icon {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.lesson-val {
+  color: #58cc02;
+}
 </style>
