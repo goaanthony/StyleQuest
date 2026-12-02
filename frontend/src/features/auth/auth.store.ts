@@ -26,7 +26,7 @@ export const useAuthStore = defineStore('auth', () => {
     if (!token.value) return
     try {
       const res = await fetch(`${API_BASE}/me`, {
-        headers: { 'Authorization': `Bearer ${token.value}` }
+        headers: { Authorization: `Bearer ${token.value}` },
       })
       if (res.ok) {
         const data = await res.json()
@@ -44,13 +44,15 @@ export const useAuthStore = defineStore('auth', () => {
       const res = await fetch(`${API_BASE}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify({ username, password }),
       })
       const data = await res.json()
       if (!res.ok || !data.success) throw new Error(data.error)
       saveSession(data.user, data.session.token)
       return true
-    } catch { return false }
+    } catch {
+      return false
+    }
   }
 
   async function register(username: string, email: string, password: string): Promise<boolean> {
@@ -58,13 +60,15 @@ export const useAuthStore = defineStore('auth', () => {
       const res = await fetch(`${API_BASE}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, email, password })
+        body: JSON.stringify({ username, email, password }),
       })
       const data = await res.json()
       if (!res.ok || !data.success) throw new Error(data.error)
       saveSession(data.user, data.session.token)
       return true
-    } catch { return false }
+    } catch {
+      return false
+    }
   }
 
   function logout() {

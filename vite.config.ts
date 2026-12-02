@@ -1,20 +1,20 @@
-import { defineConfig, searchForWorkspaceRoot } from "vite";
-import vue from "@vitejs/plugin-vue";
-import { resolve } from "path";
+import { defineConfig, searchForWorkspaceRoot } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { resolve } from 'path'
 
-const host = process.env.TAURI_DEV_HOST;
+const host = process.env.TAURI_DEV_HOST
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
   plugins: [vue()],
   resolve: {
     alias: {
-      "@": resolve(__dirname, "frontend/src"),
-      "@content": resolve(__dirname, "content"),
+      '@': resolve(__dirname, 'frontend/src'),
+      '@content': resolve(__dirname, 'content'),
     },
   },
   build: {
-    outDir: resolve(__dirname, "dist"),
+    outDir: resolve(__dirname, 'dist'),
     emptyOutDir: true,
   },
 
@@ -35,20 +35,18 @@ export default defineConfig(async () => ({
       },
     },
     fs: {
-      allow: [
-        searchForWorkspaceRoot(process.cwd()),
-      ],
+      allow: [searchForWorkspaceRoot(process.cwd())],
     },
     hmr: host
       ? {
-          protocol: "ws",
+          protocol: 'ws',
           host,
           port: 1421,
         }
       : undefined,
     watch: {
       // 3. tell Vite to ignore watching `src-tauri`
-      ignored: ["**/src-tauri/**"],
+      ignored: ['**/src-tauri/**'],
     },
   },
-}));
+}))
